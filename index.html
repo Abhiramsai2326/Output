@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="bredcrumb">Home > Admin > Access control</div>
+    </div>
+    <h1 class="page-title"> maintain role level access control</h1>
+    <section class="search-criteria-section card">
+        <h2 class="search-title">search criteria</h2>
+        <div class="criteria-grid">
+            <div class="input-group">
+                <label for="role" class="required">Role</label>
+                <div class="input-container">
+                    <input type="text" id="role" value="Branch Manager">
+                    <span class="input-icon"><i class="fas fa-search"></i></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="accessControlType" class="required">Access Control Type</label>
+            <select  id="accessControlType">
+                <option selected>Field level</option>
+                <option >Record Level</option>
+            </select>
+        </div>
+
+
+        <div class="input-group">
+            <label for="caseCategory">Case Category</label>
+            <div class="chip-input-container" id="caseCategoryConntainer">
+                <span class="chip" data-value="NRI"> NRI <i class="fas fa-time-circle remove-chip"></i></span>
+                <span class="chip" data-value="Corporate">Corporate <i class="fas fa-time-circle remove-chip"></i></span>
+                <select class="chip-select">
+                    <option value="" disabled selected></option>
+                    <option value="Retail">Retail</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="caseSubcategory">Case Sub-Category</label>
+            <div class="chip-input-container" id="caseSubcategoryContainer">
+             <span class="chip" data-value="Adress Update"> Address Update<i class="fas fa-time-circle remove-chip"></i></span>
+            <span class="chip" data-value="Stop Check">Stop Check <i class="fas fa-time-circle remove-chip"></i></span>
+             <select class="chip-select">
+                    <option value="" disabled selected></option>
+                    <option value="KYC Update">KYC Update</option>
+             </select>
+            </div>
+        </div>
+
+       <div class="action-buttons-container">
+          <button type="button" class="btn btn-clear" id="clearBtn">Clear</button>
+          <button type="button" class="btn btn-search" id="searchBtn">Search</button>
+       </div>
+    </section>
+
+    <section class="access-controls-results card">
+        <div class="section-header">
+            <h2 class="section-title">Acess Control</h2>
+            <i class="fas fa-filter icon-filter" title="Toggle Filter"></i>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="access-table" id="accessControlTable">
+                <thead>
+                    <tr>
+                        <th>Case Category</th>
+                        <th>Case sub-category</th>
+                        <th>Field Name</th>
+                        <th>Acess Type</th>
+                        <th>Masking Preview</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="6" class="text-center" id="noResults">Click Search to view access controls.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+<script src="./main.js/main.js"></script>
+</body>
+</html>
